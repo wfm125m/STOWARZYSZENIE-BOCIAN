@@ -31,7 +31,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 .hero-text{background:linear-gradient(150deg,#14351a 0%,#1b5e20 70%,#2e7d32 100%);display:flex;align-items:center}
 .hero-content{padding:3rem 2.6rem 3rem max(1.25rem,calc((100vw - 1080px)/2 + 1.25rem));max-width:640px}
 .hero-media{margin:0;position:relative;min-height:320px}
-.hero-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:36% 50%}
+.hero-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:18% 50%}
 .hero-media figcaption{position:absolute;left:1rem;bottom:.8rem;color:#fff;font-size:.92rem;text-shadow:0 1px 6px rgba(0,0,0,.65)}
 .hero-logo{background:rgba(255,255,255,.94);border-radius:14px;padding:.5rem .9rem;height:74px;width:auto;margin:0 0 1.1rem;box-shadow:var(--shadow)}
 .hero h1{font-size:clamp(1.9rem,4.5vw,3rem);line-height:1.15;margin:0 0 .8rem}
@@ -98,7 +98,7 @@ form.contact-form input:focus,form.contact-form textarea:focus{border-color:var(
 @media (max-width:860px){
   .hero{grid-template-columns:1fr;min-height:0}
   .hero-media{order:-1;height:280px;min-height:280px}
-  .hero-media img{object-position:36% 42%}
+  .hero-media img{object-position:20% 42%}
   .hero-content{padding:2.2rem 1.25rem 2.6rem;max-width:none}
 }
 @media (max-width:640px){
