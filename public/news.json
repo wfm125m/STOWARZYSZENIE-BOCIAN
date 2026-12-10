@@ -1,1 +1,79 @@
-{"items":[{"badge":"gold","date":"2025-02-05","summary":{"en":"The association thanks all sponsors and donors. The golden sponsor in December 2024 was Mr Patrick Salub, who helped finance the Christmas Day celebration at the Polish School.","nl":"De vereniging dankt alle sponsors en donateurs. Gouden sponsor in december 2024 was de heer Patrick Salub, die bijdroeg aan de financiering van de Kerstviering op de Poolse School.","pl":"Stowarzyszenie dziękuje wszystkim sponsorom i darczyńcom. Złotym sponsorem w grudniu 2024 został Pan Patrick Salub, który przyczynił się do sfinansowania Dnia Świątecznego w Szkole Polskiej."},"title":{"en":"New sponsors","nl":"Nieuwe sponsors","pl":"Nowi sponsorzy"},"url":""},{"badge":"","date":"2025-02-05","summary":{"en":"We raised funds for the technical support of the BYĆ POLAKIEM competition inauguration.","nl":"Wij hebben middelen geworven voor de technische ondersteuning van de inauguratie van de wedstrijd BYĆ POLAKIEM.","pl":"Pozyskaliśmy środki na przygotowanie obsługi technicznej inauguracji konkursu BYĆ POLAKIEM."},"title":{"en":"Funds raised for technical support of the BYĆ POLAKIEM competition inauguration","nl":"Middelen geworven voor technische ondersteuning van de inauguratie van de wedstrijd BYĆ POLAKIEM","pl":"Pozyskanie środków na przygotowanie obsługi technicznej inauguracji konkursu BYĆ POLAKIEM"},"url":""},{"badge":"","date":"2025-01-02","summary":{"en":"Psychological support takes the form of group talks as well as individual meetings.","nl":"Psychologische ondersteuning vindt plaats via groepsgesprekken en individuele gesprekken.","pl":"Wsparcie psychologa odbywa się zarówno poprzez pogadanki ogólne, jak również poprzez indywidualne spotkania."},"title":{"en":"Funds raised for psychological care","nl":"Middelen geworven voor psychologische zorg","pl":"Pozyskanie środków na opiekę psychologiczną"},"url":""},{"badge":"","date":"2025-01-01","summary":{"en":"Pupils with pronunciation difficulties were assessed by qualified speech therapists and started corrective sessions.","nl":"Leerlingen met uitspraakproblemen werden onderzocht door gekwalificeerde logopedisten en zijn gestart met corrigerende sessies.","pl":"Uczniowie z problemami poprawnej wymowy zostali zdiagnozowani przez wykwalifikowanych logopedów i rozpoczęli zajęcia korygujące."},"title":{"en":"Funds raised for speech therapy sessions","nl":"Middelen geworven voor logopediesessies","pl":"Pozyskanie środków na zajęcia logopedyczne"},"url":""}]}
+{
+  "items": [
+    {
+      "badge": "gold",
+      "date": "2025-02-05",
+      "summary": {
+        "en": "The association thanks all sponsors and donors. The golden sponsor in December 2024 was Mr Patrick Salub, who helped finance the Christmas Day celebration at the Polish School.",
+        "nl": "De vereniging dankt alle sponsors en donateurs. Gouden sponsor in december 2024 was de heer Patrick Salub, die bijdroeg aan de financiering van de Kerstviering op de Poolse School.",
+        "pl": "Stowarzyszenie dziękuje wszystkim sponsorom i darczyńcom. Złotym sponsorem w grudniu 2024 został Pan Patrick Salub, który przyczynił się do sfinansowania Dnia Świątecznego w Szkole Polskiej."
+      },
+      "title": {
+        "en": "New sponsors",
+        "nl": "Nieuwe sponsors",
+        "pl": "Nowi sponsorzy"
+      },
+      "url": ""
+    },
+    {
+      "badge": "",
+      "date": "2025-02-05",
+      "summary": {
+        "en": "We raised funds for the technical support of the BYĆ POLAKIEM competition inauguration.",
+        "nl": "Wij hebben middelen geworven voor de technische ondersteuning van de inauguratie van de wedstrijd BYĆ POLAKIEM.",
+        "pl": "Pozyskaliśmy środki na przygotowanie obsługi technicznej inauguracji konkursu BYĆ POLAKIEM."
+      },
+      "title": {
+        "en": "Funds raised for technical support of the BYĆ POLAKIEM competition inauguration",
+        "nl": "Middelen geworven voor technische ondersteuning van de inauguratie van de wedstrijd BYĆ POLAKIEM",
+        "pl": "Pozyskanie środków na przygotowanie obsługi technicznej inauguracji konkursu BYĆ POLAKIEM"
+      },
+      "url": ""
+    },
+    {
+      "badge": "",
+      "date": "2025-01-02",
+      "summary": {
+        "en": "Psychological support takes the form of group talks as well as individual meetings.",
+        "nl": "Psychologische ondersteuning vindt plaats via groepsgesprekken en individuele gesprekken.",
+        "pl": "Wsparcie psychologa odbywa się zarówno poprzez pogadanki ogólne, jak również poprzez indywidualne spotkania."
+      },
+      "title": {
+        "en": "Funds raised for psychological care",
+        "nl": "Middelen geworven voor psychologische zorg",
+        "pl": "Pozyskanie środków na opiekę psychologiczną"
+      },
+      "url": ""
+    },
+    {
+      "badge": "",
+      "date": "2025-01-01",
+      "summary": {
+        "en": "Pupils with pronunciation difficulties were assessed by qualified speech therapists and started corrective sessions.",
+        "nl": "Leerlingen met uitspraakproblemen werden onderzocht door gekwalificeerde logopedisten en zijn gestart met corrigerende sessies.",
+        "pl": "Uczniowie z problemami poprawnej wymowy zostali zdiagnozowani przez wykwalifikowanych logopedów i rozpoczęli zajęcia korygujące."
+      },
+      "title": {
+        "en": "Funds raised for speech therapy sessions",
+        "nl": "Middelen geworven voor logopediesessies",
+        "pl": "Pozyskanie środków na zajęcia logopedyczne"
+      },
+      "url": ""
+    },
+    {
+      "date": "2026-12-10",
+      "badge": "",
+      "title": {
+        "pl": "Testowy wpis",
+        "en": "Testowy wpis EN",
+        "nl": "Testowy wpis NL"
+      },
+      "summary": {
+        "pl": "Test panelu aktualności — ten wpis zostanie usunięty",
+        "en": "Test panelu aktualności — ten wpis zostanie usunięty Po Angielsku",
+        "nl": "Test panelu aktualności — ten wpis zostanie usunięty Po Holendersku"
+      },
+      "url": ""
+    }
+  ]
+}
