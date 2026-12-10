@@ -16,7 +16,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 .site-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid #dfe8dc}
 .header-inner{display:flex;align-items:center;gap:1rem;padding:.6rem 0;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;color:var(--ink);font-weight:700}
-.brand img{width:44px;height:44px;object-fit:contain}
+.brand img{width:68px;height:68px;object-fit:contain}
 .brand small{display:block;font-weight:500;color:var(--muted);font-size:.78rem}
 .main-nav{display:flex;gap:.25rem;margin-left:auto;flex-wrap:wrap}
 .main-nav a{text-decoration:none;color:var(--ink);font-weight:600;padding:.55rem .8rem;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
@@ -29,8 +29,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 /* Hero */
 .hero{position:relative;color:#fff}
 .hero picture img{width:100%;height:min(52vh,480px);object-fit:cover}
-.hero-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,30,12,.25),rgba(10,30,12,.72));display:flex;align-items:flex-end}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,30,12,.15),rgba(10,30,12,.58));display:flex;align-items:flex-end}
 .hero-content{padding:2.2rem 0 2.6rem;max-width:760px}
+.hero-logo{background:rgba(255,255,255,.94);border-radius:14px;padding:.5rem .9rem;height:74px;width:auto;margin:0 0 1.1rem;box-shadow:var(--shadow)}
 .hero h1{font-size:clamp(1.9rem,4.5vw,3rem);line-height:1.15;margin:0 0 .8rem}
 .hero p{font-size:clamp(1rem,2vw,1.2rem);margin:0 0 1.4rem}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:.8rem 1.5rem;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid transparent;cursor:pointer;font-size:1rem}
@@ -47,6 +48,13 @@ section.block{padding:3rem 0}
 section.block.alt{background:#fff}
 h2.section-title{font-size:clamp(1.5rem,3vw,2rem);margin:0 0 .6rem}
 .lead{color:var(--muted);max-width:720px;margin:0 0 1.8rem}
+.about-grid{display:grid;grid-template-columns:minmax(260px,420px) 1fr;gap:2.2rem;align-items:start}
+.about-media{display:grid;gap:1.4rem}
+.about-logo{width:100%;max-width:420px}
+.stork-photo{margin:0}
+.stork-photo img{width:100%;border-radius:var(--radius);box-shadow:var(--shadow)}
+.stork-photo figcaption{color:var(--muted);font-size:.9rem;margin-top:.55rem;text-align:center}
+@media (max-width:760px){.about-grid{grid-template-columns:1fr}.about-media{justify-items:center}.hero-logo{height:60px}.brand img{width:56px;height:56px}}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.25rem}
 .card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.6rem;border-top:5px solid var(--green)}
 .card h3{margin:.2rem 0 .6rem;font-size:1.2rem}

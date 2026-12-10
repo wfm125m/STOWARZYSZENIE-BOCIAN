@@ -22,6 +22,9 @@
       var val = el.getAttribute("data-lang-" + lang + "-html");
       if (val !== null) el.innerHTML = val;
     });
+    document.querySelectorAll("img.js-logo").forEach(function (img) {
+      img.src = lang === "nl" ? "images/bocian_logo_nl.png" : "images/logo-full.png";
+    });
     document.documentElement.lang = lang;
     var title = document.body.getAttribute("data-title-" + lang);
     if (title) document.title = title;
