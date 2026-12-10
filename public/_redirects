@@ -1,0 +1,10 @@
+# Stowarzyszenie BOCIAN — przekierowania (Netlify, katalog public/)
+# Stare adresy z .html na ładne adresy:
+/index.html   /         301
+/news.html    /news     301
+/contact.html /contact  301
+
+# Do decyzji Marka: strona /addnews jest publicznie dostępna, a jej formularz
+# nie działa poprawnie na Netlify. Po usunięciu pliku addnews.html można
+# odkomentować poniższą regułę:
+# /addnews  /news  302

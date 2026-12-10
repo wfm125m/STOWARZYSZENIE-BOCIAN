@@ -1,81 +1,117 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kontakt - Stowarzyszenie BOCIAN</title>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="icon" href="favicon.ico" type="image/x-icon">
-    <meta name="description" content="Stowarzyszenie BOCIAN wspiera Szkołę Polską im. Marianny Orańskiej przy Ambasadzie RP w Hadze.">
-    <meta name="keywords" content="Stowarzyszenie BOCIAN, Szkoła Polska, Haga, edukacja, wsparcie">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kontakt — Stowarzyszenie BOCIAN</title>
+  <meta name="description" content="Kontakt ze Stowarzyszeniem BOCIAN w Hadze: e-mail, telefony PL/NL, adres i numer KvK. Napisz do nas w sprawie współpracy i wsparcia Szkoły Polskiej.">
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
 </head>
-<body>
-    <header>
-        <div class="header-images">
-            <picture>
-                <source srcset="images/bocian_długi_large.png" media="(min-width: 800px)">
-                <source srcset="images/bocian_długi_medium.png" media="(min-width: 600px)">
-                <img src="images/bocian_długi_small.png" alt="Stowarzyszenie BOCIAN Logo" class="main-logo">
-            </picture>
-            <img src="images/bocian_logo.png" alt="Stowarzyszenie BOCIAN Logo" class="logo">
-        </div>    
-        <h1 data-lang-en="Welcome to the STOWARZYSZENIE BOCIAN website" data-lang-nl="Welkom op de website van STOWARZYSZENIE BOCIAN" data-lang-pl="Witamy na stronie STOWARZYSZENIA BOCIAN">Witamy na stronie STOWARZYSZENIA BOCIAN</h1>
-        <h2 data-lang-en="Contact" data-lang-nl="Contact" data-lang-pl="Kontakt">Kontakt</h2>
-        <nav>
-            <ul>
-                <li><a href="index.html" data-lang-en="Home" data-lang-nl="Hoofdpagina" data-lang-pl="Home">Home</a></li>
-                <li><a href="news.html" data-lang-en="News" data-lang-nl="Nieuws" data-lang-pl="Aktualności">Aktualności</a></li>
-                <li><a href="contact.html" data-lang-en="Contact" data-lang-nl="Contact" data-lang-pl="Kontakt">Kontakt</a></li>
+<body data-title-pl="Kontakt — Stowarzyszenie BOCIAN" data-title-en="Contact — BOCIAN Association" data-title-nl="Contact — Vereniging BOCIAN">
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/">
+        <img src="images/bocian_logo.png" alt="Stowarzyszenie BOCIAN">
+        <span>Stowarzyszenie BOCIAN<small data-lang-pl="Haga · od 2019" data-lang-en="The Hague · since 2019" data-lang-nl="Den Haag · sinds 2019">Haga · od 2019</small></span>
+      </a>
+      <nav class="main-nav" aria-label="Nawigacja">
+        <a href="/" data-lang-pl="Strona główna" data-lang-en="Home" data-lang-nl="Home">Strona główna</a>
+        <a href="/news" data-lang-pl="Aktualności" data-lang-en="News" data-lang-nl="Nieuws">Aktualności</a>
+        <a href="/contact" aria-current="page" data-lang-pl="Kontakt" data-lang-en="Contact" data-lang-nl="Contact">Kontakt</a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Język / Language / Taal">
+        <button type="button" data-set-lang="pl" aria-pressed="true">PL</button>
+        <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+        <button type="button" data-set-lang="nl" aria-pressed="false">NL</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="block">
+      <div class="wrap">
+        <h2 class="section-title" data-lang-pl="Kontakt" data-lang-en="Contact" data-lang-nl="Contact">Kontakt</h2>
+        <p class="lead" data-lang-pl="Napisz lub zadzwoń — odpowiadamy po polsku, angielsku i niderlandzku." data-lang-en="Write or call us — we reply in Polish, English and Dutch." data-lang-nl="Schrijf of bel ons — wij antwoorden in het Pools, Engels en Nederlands.">Napisz lub zadzwoń — odpowiadamy po polsku, angielsku i niderlandzku.</p>
+        <div class="split">
+          <div class="panel">
+            <h3 data-lang-pl="Dane kontaktowe" data-lang-en="Contact details" data-lang-nl="Contactgegevens">Dane kontaktowe</h3>
+            <ul class="contact-list">
+              <li>
+                <span class="label" data-lang-pl="Nazwa" data-lang-en="Name" data-lang-nl="Naam">Nazwa</span>
+                <span>Stowarzyszenie BOCIAN</span>
+              </li>
+              <li>
+                <span class="label">E-mail</span>
+                <a href="mailto:hagabocian@gmail.com">hagabocian@gmail.com</a>
+              </li>
+              <li>
+                <span class="label" data-lang-pl="Telefon (po polsku)" data-lang-en="Phone (Polish)" data-lang-nl="Telefoon (Pools)">Telefon (po polsku)</span>
+                <a href="tel:+31685149585">+31 685 149 585</a>
+              </li>
+              <li>
+                <span class="label" data-lang-pl="Telefon (po niderlandzku)" data-lang-en="Phone (Dutch)" data-lang-nl="Telefoon (Nederlands)">Telefon (po niderlandzku)</span>
+                <a href="tel:+31649898344">+31 649 898 344</a>
+              </li>
+              <li>
+                <span class="label" data-lang-pl="Adres" data-lang-en="Address" data-lang-nl="Adres">Adres</span>
+                <span>Amerongenstraat 5<br>2546VV 's-Gravenhage</span>
+              </li>
+              <li>
+                <span class="label">KvK-nummer</span>
+                <span>75783673</span>
+              </li>
             </ul>
-        </nav>
-        <div class="language-switcher">
-            <button onclick="setLanguage('pl')">PL</button>
-            <button onclick="setLanguage('en')">EN</button>
-            <button onclick="setLanguage('nl')">NL</button>
+            <p style="margin-top:1.2rem"><a class="btn btn-green" href="https://www.google.com/maps/search/?api=1&amp;query=Amerongenstraat+5%2C+2546VV+%27s-Gravenhage" target="_blank" rel="noopener" data-lang-pl="Zobacz na mapie" data-lang-en="View on map" data-lang-nl="Bekijk op kaart">Zobacz na mapie</a></p>
+          </div>
+          <div class="panel">
+            <h3 data-lang-pl="Formularz kontaktowy" data-lang-en="Contact form" data-lang-nl="Contactformulier">Formularz kontaktowy</h3>
+            <form class="contact-form" name="kontakt" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+              <input type="hidden" name="form-name" value="kontakt">
+              <p class="hidden"><label>Nie wypełniaj: <input name="bot-field"></label></p>
+              <label>
+                <span data-lang-pl="Imię i nazwisko" data-lang-en="Your name" data-lang-nl="Uw naam">Imię i nazwisko</span>
+                <input type="text" name="name" required autocomplete="name">
+              </label>
+              <label>
+                <span data-lang-pl="Adres e-mail" data-lang-en="E-mail address" data-lang-nl="E-mailadres">Adres e-mail</span>
+                <input type="email" name="email" required autocomplete="email">
+              </label>
+              <label>
+                <span data-lang-pl="Temat" data-lang-en="Subject" data-lang-nl="Onderwerp">Temat</span>
+                <input type="text" name="subject">
+              </label>
+              <label>
+                <span data-lang-pl="Wiadomość" data-lang-en="Message" data-lang-nl="Bericht">Wiadomość</span>
+                <textarea name="message" rows="6" required></textarea>
+              </label>
+              <button class="btn btn-primary" type="submit" data-lang-pl="Wyślij wiadomość" data-lang-en="Send message" data-lang-nl="Verstuur bericht">Wyślij wiadomość</button>
+              <p class="note" data-lang-pl="Wysyłając formularz, wyrażasz zgodę na kontakt w sprawie Twojej wiadomości." data-lang-en="By sending this form you agree to be contacted about your message." data-lang-nl="Door dit formulier te versturen gaat u ermee akkoord dat wij contact met u opnemen over uw bericht.">Wysyłając formularz, wyrażasz zgodę na kontakt w sprawie Twojej wiadomości.</p>
+            </form>
+          </div>
         </div>
-    </header>
-    <main>
-        <section>
-            <h2 data-lang-en="CONTACT DETAILS" data-lang-nl="CONTACTGEGEVENS" data-lang-pl="DANE KONTAKTOWE">DANE KONTAKTOWE</h2>
-            <p data-lang-en="STOWARZYSZENIE BOCIAN" data-lang-nl="VERENIGING OOIEVAAR" data-lang-pl="STOWARZYSZENIE BOCIAN">STOWARZYSZENIE BOCIAN</p>
-            <ul>
-                <li >E-mail: hagabocian@gmail.com</li>
-                <li data-lang-en="Address:" data-lang-nl="Adres:" data-lang-pl="Adres:"">Adres: </li>
-                
-                <ul>
-                    <li>Amerongenstraat 5</li>
-                    <li>2546VV 's-Gravenhage</li>
-                </ul>
-                <li >KvK-nummer: 75783673</li>
-                <li>Tel.:
-                    <ul>
-                        <li >+31 685149585 🇵🇱</li>
-                        <li >+31 649898344 🇳🇱</li>
-                    </ul>
-                </li>
-            </ul>
-        </section>
-        
-    </main>
-    <footer>
-        <p>&copy; 2025 Stowarzyszenie BOCIAN. All rights reserved.</p>
-        <p data-lang-en="Follow us on" data-lang-nl="Volg ons op">Follow us on 
-            <a href="https://facebook.com">Facebook</a>, 
-            <a href="https://twitter.com">Twitter</a>, 
-            <a href="https://instagram.com">Instagram</a>
-        </p>
-    </footer>
-    <script>
-        // Language switcher script
-        function setLanguage(language) {
-            document.querySelectorAll('[data-lang-en]').forEach(function(element) {
-                if (language === 'pl') {
-                    element.textContent = element.getAttribute('data-lang-pl') || element.textContent;
-                } else {
-                    element.textContent = element.getAttribute('data-lang-' + language);
-                }
-            });
-        }
-    </script>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <p><strong>Stowarzyszenie BOCIAN</strong></p>
+        <p>Amerongenstraat 5, 2546VV 's-Gravenhage</p>
+        <p>KvK-nummer: 75783673</p>
+      </div>
+      <div>
+        <p><a href="mailto:hagabocian@gmail.com">hagabocian@gmail.com</a></p>
+        <p><a href="tel:+31685149585">+31 685 149 585</a> (PL) · <a href="tel:+31649898344">+31 649 898 344</a> (NL)</p>
+        <p><a href="https://haga.orpeg.gov.pl/" target="_blank" rel="noopener" data-lang-pl="Szkoła Polska im. Marianny Orańskiej" data-lang-en="Marianna Orańska Polish School" data-lang-nl="Poolse School Marianna Orańska">Szkoła Polska im. Marianny Orańskiej</a></p>
+      </div>
+      <div>
+        <p>© 2019–2026 Stowarzyszenie BOCIAN</p>
+      </div>
+    </div>
+  </footer>
+  <button class="to-top" type="button" data-lang-pl="Do góry" data-lang-en="Back to top" data-lang-nl="Naar boven">Do góry</button>
 </body>
 </html>

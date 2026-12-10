@@ -1,78 +1,146 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Stowarzyszenie BOCIAN</title>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="icon" href="favicon.ico" type="image/x-icon">
-    <meta name="description" content="Stowarzyszenie BOCIAN wspiera Szkołę Polską im. Marianny Orańskiej przy Ambasadzie RP w Hadze.">
-    <meta name="keywords" content="Stowarzyszenie BOCIAN, Szkoła Polska, Haga, edukacja, wsparcie">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stowarzyszenie BOCIAN — wspieramy polską edukację w Hadze</title>
+  <meta name="description" content="Stowarzyszenie BOCIAN wspiera Szkołę Polską im. Marianny Orańskiej przy Ambasadzie RP w Hadze: psycholog szkolny, logopeda, uroczystości i wydarzenia dla uczniów i rodziców.">
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Organization","name":"Stowarzyszenie BOCIAN","url":"https://bocianhaga.nl/","email":"hagabocian@gmail.com","foundingDate":"2019","address":{"@type":"PostalAddress","streetAddress":"Amerongenstraat 5","postalCode":"2546VV","addressLocality":"'s-Gravenhage","addressCountry":"NL"},"identifier":"KvK 75783673"}
+  </script>
 </head>
-<body>
-    <header>
-        <h1 data-lang-en="Welcome to the STOWARZYSZENIE BOCIAN website" data-lang-nl="Welkom op de website van STOWARZYSZENIE BOCIAN" data-lang-pl="Witamy na stronie STOWARZYSZENIA BOCIAN">Witamy na stronie STOWARZYSZENIA BOCIAN</h1>
-        <div class="header-images">
-            <picture>
-                <source srcset="images/bocian_długi_large.png" media="(min-width: 800px)">
-                <source srcset="images/bocian_długi_medium.png" media="(min-width: 600px)">
-                <img src="images/bocian_długi_small.png" alt="Stowarzyszenie BOCIAN Logo" class="main-logo">
-            </picture>
-            <img src="images/bocian_logo.png" alt="Stowarzyszenie BOCIAN Logo" class="logo">
-        </div>       
-        <h2 data-lang-en="Home" data-lang-nl="Hoofdpagina" data-lang-pl="Strona główna">Strona główna</h2>
-        <nav>
-            <ul>
-                <li><a href="index.html" data-lang-en="Home" data-lang-nl="Hoofdpagina" data-lang-pl=">Home">Home</a></li>
-                <li><a href="news.html" data-lang-en="News" data-lang-nl="Nieuws" data-lang-pl="Aktualności">Aktualności</a></li>
-                <li><a href="contact.html" data-lang-en="Contact" data-lang-nl="Contact" data-lang-pl="Kontakt">Kontakt</a></li>
-            </ul>
-        </nav>
-        <div class="language-switcher">
-            <button onclick="setLanguage('pl')">PL</button>
-            <button onclick="setLanguage('en')">EN</button>
-            <button onclick="setLanguage('nl')">NL</button>
+<body data-title-pl="Stowarzyszenie BOCIAN — wspieramy polską edukację w Hadze" data-title-en="BOCIAN Association — supporting Polish education in The Hague" data-title-nl="Vereniging BOCIAN — steun aan Pools onderwijs in Den Haag">
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/">
+        <img src="images/bocian_logo.png" alt="Stowarzyszenie BOCIAN">
+        <span>Stowarzyszenie BOCIAN<small data-lang-pl="Haga · od 2019" data-lang-en="The Hague · since 2019" data-lang-nl="Den Haag · sinds 2019">Haga · od 2019</small></span>
+      </a>
+      <nav class="main-nav" aria-label="Nawigacja">
+        <a href="/" aria-current="page" data-lang-pl="Strona główna" data-lang-en="Home" data-lang-nl="Home">Strona główna</a>
+        <a href="/news" data-lang-pl="Aktualności" data-lang-en="News" data-lang-nl="Nieuws">Aktualności</a>
+        <a href="/contact" data-lang-pl="Kontakt" data-lang-en="Contact" data-lang-nl="Contact">Kontakt</a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Język / Language / Taal">
+        <button type="button" data-set-lang="pl" aria-pressed="true">PL</button>
+        <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+        <button type="button" data-set-lang="nl" aria-pressed="false">NL</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="hero">
+    <picture>
+      <source media="(min-width: 800px)" srcset="images/bocian_długi_large.png">
+      <source media="(min-width: 600px)" srcset="images/bocian_długi_medium.png">
+      <img src="images/bocian_długi_small.png" alt="Bocian biały w locie nad łąką">
+    </picture>
+    <div class="hero-overlay">
+      <div class="wrap hero-content">
+        <h1 data-lang-pl="Wspieramy polską edukację w Hadze" data-lang-en="Supporting Polish education in The Hague" data-lang-nl="Steun aan Pools onderwijs in Den Haag">Wspieramy polską edukację w Hadze</h1>
+        <p data-lang-pl="Stowarzyszenie BOCIAN wspiera Szkołę Polską im. Marianny Orańskiej przy Ambasadzie RP w Hadze. Pozyskujemy środki na to, czego szkoła potrzebuje ponad podstawowy program: opiekę psychologa i logopedy, uroczystości, jubileusze i wydarzenia dla uczniów i rodziców." data-lang-en="The BOCIAN Association supports the Marianna Orańska Polish School at the Embassy of the Republic of Poland in The Hague. We raise funds for what the school needs beyond its core programme: a school psychologist and speech therapist, ceremonies, anniversaries and events for pupils and parents." data-lang-nl="Vereniging BOCIAN ondersteunt de Poolse School Marianna Orańska bij de Ambassade van Polen in Den Haag. Wij werven middelen voor wat de school nodig heeft naast het basisprogramma: een schoolpsycholoog en logopedist, plechtigheden, jubilea en evenementen voor leerlingen en ouders.">Stowarzyszenie BOCIAN wspiera Szkołę Polską im. Marianny Orańskiej przy Ambasadzie RP w Hadze. Pozyskujemy środki na to, czego szkoła potrzebuje ponad podstawowy program: opiekę psychologa i logopedy, uroczystości, jubileusze i wydarzenia dla uczniów i rodziców.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#wesprzyj" data-lang-pl="Wesprzyj szkołę" data-lang-en="Support the school" data-lang-nl="Steun de school">Wesprzyj szkołę</a>
+          <a class="btn btn-light" href="/news" data-lang-pl="Zobacz aktualności" data-lang-en="See the news" data-lang-nl="Bekijk het nieuws">Zobacz aktualności</a>
+          <a class="btn btn-outline" href="/contact" data-lang-pl="Kontakt" data-lang-en="Contact" data-lang-nl="Contact">Kontakt</a>
         </div>
-    </header>
-    <main>
-        <section>
-            <h2 data-lang-en="ABOUT THE ASSOCIATION" data-lang-nl="OVER DE VERENIGING" data-lang-pl="O STOWARZYSZENIU">O STOWARZYSZENIU</h2>
-            <p data-lang-en="The BOCIAN Association was founded in 2019 in The Hague. The general goal of the organization is to support the Polish School named after Marianna Orańska at the Embassy of the Republic of Poland in The Hague. The assistance in the functioning of the school takes place in many aspects and on various levels. The educational institution can thus expand its activities, make them more professional, and above all, thanks to the association, it can operate as a fully-fledged financial entity on the Dutch market. BOCIAN obtains financial resources for additional school activities, such as: the activities of a school psychologist, a school speech therapist, funds for various celebrations, anniversaries, and occasional events. All these activities significantly support the education process and effectively help both students and their parents." data-lang-nl="De vereniging BOCIAN werd in 2019 in Den Haag opgericht. Het algemene doel van de organisatie is het ondersteunen van de Poolse School 'Marianna Orańska' bij de Ambassade van de Republiek Polen in Den Haag. De hulp bij het functioneren van de school vindt op verschillende manieren en op meerdere niveaus plaats. Dankzij deze ondersteuning kan de onderwijsinstelling haar activiteiten uitbreiden, professioneler worden en, vooral door de vereniging, opereren als een volwaardige financiële entiteit op de Nederlandse markt.
+      </div>
+    </div>
+  </div>
 
-            BOCIAN werft financiële middelen voor aanvullende schoolactiviteiten, zoals de diensten van een schoolpsycholoog en een logopedist, evenals fondsen voor verschillende vieringen, jubilea en speciale evenementen. Al deze activiteiten ondersteunen het onderwijsproces aanzienlijk en helpen zowel de leerlingen als hun ouders op een effectieve manier." data-lang-pl="Stowarzyszenie BOCIAN zostało założone w roku 2019 w Hadze. Ogólnym celem organizacji jest wspieranie Szkoły Polskiej im. Marianny Orańskiej przy Ambasadzie RP w Hadze. Pomoc w funkcjonowaniu szkoły odbywa się wieloaspektowo i na różnych płaszczyznach. Placówka edukacyjna może w ten sposób poszerzać swoją działalność, czynić ją bardziej profesjonalną a przede wszystkim, za przyczyną stowarzyszenia, może działać jako pełnoprawny podmiot finansowy na rynku holenderskim. BOCIAN pozyskuje środki finansowe na dodatkowe aktywności szkoły, takie jak: działalność szkolnego psychologa, szkolnego logopedy, środki na różne uroczystości, jubileusze i imprezy okolicznościowe. Wszystkie te aktywności znacząco wspierają proces edukacji i efektywnie pomagają zarówno uczniom jak i ich rodzicom." >Stowarzyszenie BOCIAN zostało założone w roku 2019 w Hadze. Ogólnym celem organizacji jest wspieranie Szkoły Polskiej im. Marianny Orańskiej przy Ambasadzie RP w Hadze. Pomoc w funkcjonowaniu szkoły odbywa się wieloaspektowo i na różnych płaszczyznach. Placówka edukacyjna może w ten sposób poszerzać swoją działalność, czynić ją bardziej profesjonalną a przede wszystkim, za przyczyną stowarzyszenia, może działać jako pełnoprawny podmiot finansowy na rynku holenderskim. BOCIAN pozyskuje środki finansowe na dodatkowe aktywności szkoły, takie jak: działalność szkolnego psychologa, szkolnego logopedy, środki na różne uroczystości, jubileusze i imprezy okolicznościowe. Wszystkie te aktywności znacząco wspierają proces edukacji i efektywnie pomagają zarówno uczniom jak i ich rodzicom.</p>
-        </section>       
-    </main>
-    <footer>
-        <p>&copy; 2025 Stowarzyszenie BOCIAN. All rights reserved.</p>
-        <p data-lang-en="Follow us on" data-lang-nl="Volg ons op" data-lang-pl="Follow us on">Follow us on 
-            <a href="https://facebook.com">Facebook</a>, 
-            <a href="https://twitter.com">Twitter</a>, 
-            <a href="https://instagram.com">Instagram</a>
-        </p>
-        <button onclick="topFunction()" id="backToTopBtn">Back to Top</button>
-    </footer>
-    <script>
-        // Back to Top Button Script
-        var mybutton = document.getElementById("backToTopBtn");
-        window.onscroll = function() {scrollFunction()};
-        function scrollFunction() {
-            if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
-                mybutton.style.display = "block";
-            } else {
-                mybutton.style.display = "none";
-            }
-        }
-        function topFunction() {
-            document.body.scrollTop = 0;
-            document.documentElement.scrollTop = 0;
-        }
+  <main>
+    <section class="block" id="co-finansujemy">
+      <div class="wrap">
+        <h2 class="section-title" data-lang-pl="Co finansujemy" data-lang-en="What we fund" data-lang-nl="Wat wij financieren">Co finansujemy</h2>
+        <p class="lead" data-lang-pl="Środki pozyskane przez stowarzyszenie trafiają na dodatkowe aktywności szkoły, które wspierają edukację uczniów i pomagają rodzicom." data-lang-en="Funds raised by the association go to additional school activities that support pupils' education and help parents." data-lang-nl="De door de vereniging geworven middelen gaan naar extra schoolactiviteiten die het onderwijs van leerlingen ondersteunen en ouders helpen.">Środki pozyskane przez stowarzyszenie trafiają na dodatkowe aktywności szkoły, które wspierają edukację uczniów i pomagają rodzicom.</p>
+        <div class="cards">
+          <article class="card">
+            <div class="icon" aria-hidden="true">🧠</div>
+            <h3 data-lang-pl="Psycholog szkolny" data-lang-en="School psychologist" data-lang-nl="Schoolpsycholoog">Psycholog szkolny</h3>
+            <p data-lang-pl="Wsparcie psychologa odbywa się poprzez pogadanki ogólne oraz indywidualne spotkania z uczniami." data-lang-en="Psychological support takes the form of group talks and individual meetings with pupils." data-lang-nl="Psychologische ondersteuning vindt plaats via groepsgesprekken en individuele gesprekken met leerlingen.">Wsparcie psychologa odbywa się poprzez pogadanki ogólne oraz indywidualne spotkania z uczniami.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">🗣️</div>
+            <h3 data-lang-pl="Logopeda" data-lang-en="Speech therapist" data-lang-nl="Logopedist">Logopeda</h3>
+            <p data-lang-pl="Uczniowie z problemami poprawnej wymowy są diagnozowani przez wykwalifikowanych logopedów i biorą udział w zajęciach korygujących." data-lang-en="Pupils with pronunciation difficulties are assessed by qualified speech therapists and take part in corrective sessions." data-lang-nl="Leerlingen met uitspraakproblemen worden onderzocht door gekwalificeerde logopedisten en volgen corrigerende sessies.">Uczniowie z problemami poprawnej wymowy są diagnozowani przez wykwalifikowanych logopedów i biorą udział w zajęciach korygujących.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">🎉</div>
+            <h3 data-lang-pl="Wydarzenia i uroczystości" data-lang-en="Events and ceremonies" data-lang-nl="Evenementen en plechtigheden">Wydarzenia i uroczystości</h3>
+            <p data-lang-pl="Finansujemy uroczystości, jubileusze i imprezy okolicznościowe — m.in. Dzień Świąteczny oraz obsługę techniczną inauguracji konkursu BYĆ POLAKIEM." data-lang-en="We fund ceremonies, anniversaries and special events — including the Christmas Day celebration and technical support for the BYĆ POLAKIEM competition inauguration." data-lang-nl="Wij financieren plechtigheden, jubilea en speciale evenementen — waaronder de Kerstviering en technische ondersteuning bij de inauguratie van de wedstrijd BYĆ POLAKIEM.">Finansujemy uroczystości, jubileusze i imprezy okolicznościowe — m.in. Dzień Świąteczny oraz obsługę techniczną inauguracji konkursu BYĆ POLAKIEM.</p>
+          </article>
+        </div>
+      </div>
+    </section>
 
-        // Language switcher script
-        function setLanguage(language) {
-            document.querySelectorAll('[data-lang-en]').forEach(function(element) {
-                element.textContent = element.getAttribute('data-lang-' + language);
-            });
-        }
-    </script>
+    <section class="block alt" id="o-nas">
+      <div class="wrap">
+        <h2 class="section-title" data-lang-pl="O stowarzyszeniu" data-lang-en="About the association" data-lang-nl="Over de vereniging">O stowarzyszeniu</h2>
+        <p class="lead" data-lang-pl="Stowarzyszenie BOCIAN zostało założone w 2019 roku w Hadze. Jego celem jest wspieranie Szkoły Polskiej im. Marianny Orańskiej przy Ambasadzie RP w Hadze. Dzięki stowarzyszeniu szkoła może działać jako pełnoprawny podmiot finansowy na rynku holenderskim, poszerzać swoją działalność i czynić ją bardziej profesjonalną." data-lang-en="The BOCIAN Association was founded in 2019 in The Hague. Its goal is to support the Marianna Orańska Polish School at the Embassy of the Republic of Poland in The Hague. Thanks to the association, the school can operate as a fully-fledged financial entity on the Dutch market, broaden its activities and make them more professional." data-lang-nl="Vereniging BOCIAN is in 2019 opgericht in Den Haag. Haar doel is het ondersteunen van de Poolse School Marianna Orańska bij de Ambassade van Polen in Den Haag. Dankzij de vereniging kan de school als volwaardige financiële entiteit op de Nederlandse markt opereren, haar activiteiten uitbreiden en professioneler maken.">Stowarzyszenie BOCIAN zostało założone w 2019 roku w Hadze. Jego celem jest wspieranie Szkoły Polskiej im. Marianny Orańskiej przy Ambasadzie RP w Hadze. Dzięki stowarzyszeniu szkoła może działać jako pełnoprawny podmiot finansowy na rynku holenderskim, poszerzać swoją działalność i czynić ją bardziej profesjonalną.</p>
+        <p><a class="btn btn-green" href="https://haga.orpeg.gov.pl/" target="_blank" rel="noopener" data-lang-pl="Odwiedź stronę Szkoły Polskiej" data-lang-en="Visit the Polish School website" data-lang-nl="Bezoek de website van de Poolse School">Odwiedź stronę Szkoły Polskiej</a></p>
+      </div>
+    </section>
+
+    <section class="block" id="aktualnosci">
+      <div class="wrap">
+        <h2 class="section-title" data-lang-pl="Najnowsze aktualności" data-lang-en="Latest news" data-lang-nl="Laatste nieuws">Najnowsze aktualności</h2>
+        <div class="news-list">
+          <article class="news-item">
+            <span class="badge gold" data-lang-pl="Złoty sponsor" data-lang-en="Golden sponsor" data-lang-nl="Gouden sponsor">Złoty sponsor</span>
+            <time datetime="2025-02-05" data-lang-pl="5 lutego 2025" data-lang-en="5 February 2025" data-lang-nl="5 februari 2025">5 lutego 2025</time>
+            <h3 data-lang-pl="Nowi sponsorzy" data-lang-en="New sponsors" data-lang-nl="Nieuwe sponsors">Nowi sponsorzy</h3>
+            <p data-lang-pl="Stowarzyszenie dziękuje wszystkim sponsorom i darczyńcom. Złotym sponsorem w grudniu 2024 został Pan Patrick Salub, który przyczynił się do sfinansowania Dnia Świątecznego w Szkole Polskiej." data-lang-en="The association thanks all sponsors and donors. The golden sponsor in December 2024 was Mr Patrick Salub, who helped finance the Christmas Day celebration at the Polish School." data-lang-nl="De vereniging dankt alle sponsors en donateurs. Gouden sponsor in december 2024 was de heer Patrick Salub, die bijdroeg aan de financiering van de Kerstviering op de Poolse School.">Stowarzyszenie dziękuje wszystkim sponsorom i darczyńcom. Złotym sponsorem w grudniu 2024 został Pan Patrick Salub, który przyczynił się do sfinansowania Dnia Świątecznego w Szkole Polskiej.</p>
+          </article>
+          <article class="news-item">
+            <time datetime="2025-02-05" data-lang-pl="5 lutego 2025" data-lang-en="5 February 2025" data-lang-nl="5 februari 2025">5 lutego 2025</time>
+            <h3 data-lang-pl="Konkurs BYĆ POLAKIEM" data-lang-en="BYĆ POLAKIEM competition" data-lang-nl="Wedstrijd BYĆ POLAKIEM">Konkurs BYĆ POLAKIEM</h3>
+            <p data-lang-pl="Pozyskaliśmy środki na przygotowanie obsługi technicznej inauguracji konkursu BYĆ POLAKIEM." data-lang-en="We raised funds for the technical support of the BYĆ POLAKIEM competition inauguration." data-lang-nl="Wij hebben middelen geworven voor de technische ondersteuning van de inauguratie van de wedstrijd BYĆ POLAKIEM.">Pozyskaliśmy środki na przygotowanie obsługi technicznej inauguracji konkursu BYĆ POLAKIEM.</p>
+          </article>
+        </div>
+        <p style="margin-top:1.4rem"><a class="btn btn-green" href="/news" data-lang-pl="Wszystkie aktualności" data-lang-en="All news" data-lang-nl="Al het nieuws">Wszystkie aktualności</a></p>
+      </div>
+    </section>
+
+    <section class="block alt" id="wesprzyj">
+      <div class="wrap">
+        <h2 class="section-title" data-lang-pl="Wesprzyj nas" data-lang-en="Support us" data-lang-nl="Steun ons">Wesprzyj nas</h2>
+        <p class="lead" data-lang-pl="Zapraszamy rodziców, nauczycieli i sympatyków szkoły do współpracy. Każde wsparcie — finansowe, organizacyjne i wolontariackie — pomaga uczniom Szkoły Polskiej w Hadze." data-lang-en="We invite parents, teachers and friends of the school to work with us. Every form of support — financial, organisational and voluntary — helps the pupils of the Polish School in The Hague." data-lang-nl="Wij nodigen ouders, leerkrachten en vrienden van de school uit om met ons samen te werken. Elke vorm van steun — financieel, organisatorisch en als vrijwilliger — helpt de leerlingen van de Poolse School in Den Haag.">Zapraszamy rodziców, nauczycieli i sympatyków szkoły do współpracy. Każde wsparcie — finansowe, organizacyjne i wolontariackie — pomaga uczniom Szkoły Polskiej w Hadze.</p>
+        <div class="split">
+          <div class="panel">
+            <h3 data-lang-pl="Dołącz lub współpracuj" data-lang-en="Join or collaborate" data-lang-nl="Doe mee of werk samen">Dołącz lub współpracuj</h3>
+            <p data-lang-pl="Napisz do nas, jeśli chcesz dołączyć do stowarzyszenia, pomóc przy wydarzeniach albo zostać sponsorem." data-lang-en="Write to us if you would like to join the association, help at events or become a sponsor." data-lang-nl="Schrijf ons als u lid wilt worden van de vereniging, wilt helpen bij evenementen of sponsor wilt worden.">Napisz do nas, jeśli chcesz dołączyć do stowarzyszenia, pomóc przy wydarzeniach albo zostać sponsorem.</p>
+            <p><a class="btn btn-primary" href="mailto:hagabocian@gmail.com?subject=Wsp%C3%B3%C5%82praca%20ze%20Stowarzyszeniem%20BOCIAN" data-lang-pl="Napisz do nas" data-lang-en="Write to us" data-lang-nl="Schrijf ons">Napisz do nas</a></p>
+          </div>
+          <div class="panel">
+            <span class="badge todo" data-lang-pl="Do uzupełnienia" data-lang-en="To be completed" data-lang-nl="Nog aan te vullen">Do uzupełnienia</span>
+            <h3 data-lang-pl="Darowizny" data-lang-en="Donations" data-lang-nl="Donaties">Darowizny</h3>
+            <p data-lang-pl="Dane do przelewów (numer konta, tytuł przelewu, informacje o ANBI) zostaną opublikowane w tym miejscu." data-lang-en="Bank transfer details (account number, transfer title, ANBI information) will be published here." data-lang-nl="Gegevens voor overboekingen (rekeningnummer, omschrijving, ANBI-informatie) worden hier gepubliceerd.">Dane do przelewów (numer konta, tytuł przelewu, informacje o ANBI) zostaną opublikowane w tym miejscu.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <p><strong>Stowarzyszenie BOCIAN</strong></p>
+        <p>Amerongenstraat 5, 2546VV 's-Gravenhage</p>
+        <p>KvK-nummer: 75783673</p>
+      </div>
+      <div>
+        <p><a href="mailto:hagabocian@gmail.com">hagabocian@gmail.com</a></p>
+        <p><a href="tel:+31685149585">+31 685 149 585</a> (PL) · <a href="tel:+31649898344">+31 649 898 344</a> (NL)</p>
+        <p><a href="https://haga.orpeg.gov.pl/" target="_blank" rel="noopener" data-lang-pl="Szkoła Polska im. Marianny Orańskiej" data-lang-en="Marianna Orańska Polish School" data-lang-nl="Poolse School Marianna Orańska">Szkoła Polska im. Marianny Orańskiej</a></p>
+      </div>
+      <div>
+        <p>© 2019–2026 Stowarzyszenie BOCIAN</p>
+      </div>
+    </div>
+  </footer>
+  <button class="to-top" type="button" data-lang-pl="Do góry" data-lang-en="Back to top" data-lang-nl="Naar boven">Do góry</button>
 </body>
 </html>
