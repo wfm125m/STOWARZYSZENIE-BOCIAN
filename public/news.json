@@ -59,21 +59,6 @@
         "pl": "Pozyskanie środków na zajęcia logopedyczne"
       },
       "url": ""
-    },
-    {
-      "date": "2026-12-10",
-      "badge": "",
-      "title": {
-        "pl": "Testowy wpis",
-        "en": "Testowy wpis EN",
-        "nl": "Testowy wpis NL"
-      },
-      "summary": {
-        "pl": "Test panelu aktualności — ten wpis zostanie usunięty",
-        "en": "Test panelu aktualności — ten wpis zostanie usunięty Po Angielsku",
-        "nl": "Test panelu aktualności — ten wpis zostanie usunięty Po Holendersku"
-      },
-      "url": ""
     }
   ]
 }

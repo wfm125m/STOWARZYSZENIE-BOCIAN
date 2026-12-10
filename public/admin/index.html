@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
+  <meta name="bocian-news-branch" content="nowa-strona">
   <title>Panel aktualności — Stowarzyszenie BOCIAN</title>
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/styles.css">
@@ -81,7 +82,9 @@
     </section>
   </main>
   <script>
-    var REPO = "wfm125m/STOWARZYSZENIE-BOCIAN", BRANCH = "nowa-strona", PATH = "public/news.json";
+    var REPO = "wfm125m/STOWARZYSZENIE-BOCIAN";
+    var BRANCH = (document.querySelector('meta[name="bocian-news-branch"]') || {}).content || "nowa-strona";
+    var PATH = "public/news.json";
     var state = { items: [], sha: null, editIndex: -1 };
     var $ = function (id) { return document.getElementById(id); };
     function status(msg, isError) {
@@ -152,6 +155,16 @@
     $("entryForm").addEventListener("submit", function (ev) {
       ev.preventDefault();
       if (!token() || !state.sha) { status("Najpierw wczytaj aktualności tokenem GitHub.", true); return; }
+      var url = $("f-url").value.trim();
+      if (url) {
+        try {
+          var parsedUrl = new URL(url);
+          if (parsedUrl.protocol !== "http:" && parsedUrl.protocol !== "https:") throw new Error("Niebezpieczny protokół");
+        } catch (e) {
+          status("Podaj prawidłowy adres zaczynający się od http:// lub https://.", true);
+          return;
+        }
+      }
       var entry = {
         date: $("f-date").value, badge: $("f-badge").value,
         title: { pl: $("f-title-pl").value.trim(), en: $("f-title-en").value.trim(), nl: $("f-title-nl").value.trim() },

@@ -11,6 +11,15 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
+  function safeUrl(value) {
+    if (!value) return "";
+    try {
+      var u = new URL(value, window.location.origin);
+      return u.protocol === "http:" || u.protocol === "https:" ? esc(u.href) : "";
+    } catch (e) {
+      return "";
+    }
+  }
   function lang() {
     var l = document.documentElement.lang || "pl";
     return ["pl", "en", "nl"].indexOf(l) !== -1 ? l : "pl";
@@ -29,7 +38,8 @@
       var title = (it.title && (it.title[l] || it.title.pl)) || "";
       var summary = (it.summary && (it.summary[l] || it.summary.pl)) || "";
       var badge = it.badge && BADGES[it.badge] ? '<span class="badge gold">' + esc(BADGES[it.badge][l]) + "</span>" : "";
-      var link = it.url ? ' <a href="' + esc(it.url) + '" target="_blank" rel="noopener">→</a>' : "";
+      var url = safeUrl(it.url);
+      var link = url ? ' <a href="' + url + '" target="_blank" rel="noopener">→</a>' : "";
       return '<article class="news-item">' + badge +
         '<time datetime="' + esc(it.date) + '">' + esc(fmtDate(it.date, l)) + "</time>" +
         "<h3>" + esc(title) + "</h3><p>" + esc(summary) + link + "</p></article>";
