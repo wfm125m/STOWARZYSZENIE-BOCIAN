@@ -26,7 +26,7 @@
     <section class="block">
       <div class="wrap" style="max-width:860px">
         <h2 class="section-title">Panel aktualności BOCIANA</h2>
-        <p class="lead">Dodawanie i edycja wpisów na stronie <a href="/news">/news</a>. Zmiany zapisują się bezpośrednio w repozytorium GitHub (plik <code>public/news.json</code>, gałąź <code>main</code>), a Netlify publikuje je automatycznie po ok. minucie.</p>
+        <p class="lead"><strong>Tryb testowy:</strong> zmiany zapisują się na gałęzi <code>nowa-strona</code> (plik <code>public/news.json</code>) i pojawiają się tylko w podglądzie Deploy Preview — <strong>nie</strong> na bocianhaga.nl. Po merge'u panel zostanie przełączony na gałąź <code>main</code>.</p>
 
         <div class="panel" style="margin-bottom:1.25rem">
           <h3>1. Połącz z GitHubem</h3>
@@ -81,7 +81,7 @@
     </section>
   </main>
   <script>
-    var REPO = "wfm125m/STOWARZYSZENIE-BOCIAN", BRANCH = "main", PATH = "public/news.json";
+    var REPO = "wfm125m/STOWARZYSZENIE-BOCIAN", BRANCH = "nowa-strona", PATH = "public/news.json";
     var state = { items: [], sha: null, editIndex: -1 };
     var $ = function (id) { return document.getElementById(id); };
     function status(msg, isError) {
