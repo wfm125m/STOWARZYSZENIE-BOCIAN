@@ -4,7 +4,5 @@
 /news.html    /news     301
 /contact.html /contact  301
 
-# Do decyzji Marka: strona /addnews jest publicznie dostępna, a jej formularz
-# nie działa poprawnie na Netlify. Po usunięciu pliku addnews.html można
-# odkomentować poniższą regułę:
-# /addnews  /news  302
+# Stara strona dodawania aktualności zastąpiona panelem /admin/:
+/addnews  /admin/  302

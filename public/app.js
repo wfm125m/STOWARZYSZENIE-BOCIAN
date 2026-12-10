@@ -29,6 +29,7 @@
       btn.setAttribute("aria-pressed", btn.getAttribute("data-set-lang") === lang ? "true" : "false");
     });
     try { localStorage.setItem(KEY, lang); } catch (e) {}
+    document.dispatchEvent(new CustomEvent("bocian:langchange", { detail: lang }));
   }
 
   document.addEventListener("DOMContentLoaded", function () {
