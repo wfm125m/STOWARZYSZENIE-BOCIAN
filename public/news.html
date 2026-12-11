@@ -1,115 +1,85 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aktualności - Stowarzyszenie BOCIAN</title>
-    <link rel="stylesheet" href="styles.css">
-    <style>
-        .blog-post {
-            border-bottom: 1px solid #ccc;
-            padding: 20px 0;
-        }
-        .blog-post h3 {
-            margin: 0;
-            font-size: 24px;
-        }
-        .blog-post p {
-            margin: 10px 0;
-        }
-        .blog-post small {
-            color: #888;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aktualności — Stowarzyszenie BOCIAN</title>
+  <meta name="description" content="Aktualności Stowarzyszenia BOCIAN: wsparcie psychologa i logopedy, konkurs BYĆ POLAKIEM, sponsorzy i wydarzenia Szkoły Polskiej w Hadze.">
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+  <script src="news.js" defer></script>
 </head>
-<body>
-    <header>
-        <div class="header-images">
-            <picture>
-                <source srcset="images/bocian_długi_large.png" media="(min-width: 800px)">
-                <source srcset="images/bocian_długi_medium.png" media="(min-width: 600px)">
-                <img src="images/bocian_długi_small.png" alt="Stowarzyszenie BOCIAN Logo" class="main-logo">
-            </picture>
-            <img src="images/bocian_logo.png" alt="Stowarzyszenie BOCIAN Logo" class="logo">
-        </div> 
-        <h1 data-lang-en="Welcome to the STOWARZYSZENIE BOCIAN website" data-lang-nl="Welkom op de website van STOWARZYSZENIE BOCIAN" data-lang-pl="Witamy na stronie STOWARZYSZENIA BOCIAN">Witamy na stronie STOWARZYSZENIA BOCIAN</h1>
-        <h2 data-lang-en="News" data-lang-nl="Nieuws" data-lang-pl="Aktualności">Aktualności</h2>
-        <nav>
-            <ul>
-                <li><a href="index.html" data-lang-en="Home" data-lang-nl="Hoofdpagina" data-lang-pl="Home">Home</a></li>
-                <li><a href="news.html" data-lang-en="News" data-lang-nl="Nieuws" data-lang-pl="Aktualności">Aktualności</a></li>
-                <li><a href="contact.html" data-lang-en="Contact" data-lang-nl="Contact" data-lang-pl="Kontakt">Kontakt</a></li>
-            </ul>
-        </nav>
-        <div class="language-switcher">
-            <button onclick="setLanguage('pl')">PL</button>
-            <button onclick="setLanguage('en')">EN</button>
-            <button onclick="setLanguage('nl')">NL</button>
+<body data-title-pl="Aktualności — Stowarzyszenie BOCIAN" data-title-en="News — BOCIAN Association" data-title-nl="Nieuws — Vereniging BOCIAN">
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/">
+        <img src="images/logo-emblem.png" width="512" height="512" alt="Stowarzyszenie BOCIAN">
+        <span>Stowarzyszenie BOCIAN<small data-lang-pl="Haga · od 2019" data-lang-en="The Hague · since 2019" data-lang-nl="Den Haag · sinds 2019">Haga · od 2019</small></span>
+      </a>
+      <nav class="main-nav" aria-label="Nawigacja">
+        <a href="/" data-lang-pl="Strona główna" data-lang-en="Home" data-lang-nl="Home">Strona główna</a>
+        <a href="/news" aria-current="page" data-lang-pl="Aktualności" data-lang-en="News" data-lang-nl="Nieuws">Aktualności</a>
+        <a href="/contact" data-lang-pl="Kontakt" data-lang-en="Contact" data-lang-nl="Contact">Kontakt</a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Język / Language / Taal">
+        <button type="button" data-set-lang="pl" aria-pressed="true">PL</button>
+        <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+        <button type="button" data-set-lang="nl" aria-pressed="false">NL</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="block">
+      <div class="wrap">
+        <h2 class="section-title" data-lang-pl="Aktualności" data-lang-en="News" data-lang-nl="Nieuws">Aktualności</h2>
+        <p class="lead" data-lang-pl="Wszystkie najnowsze wiadomości i aktualizacje dotyczące Stowarzyszenia BOCIAN." data-lang-en="All the latest news and updates from the BOCIAN Association." data-lang-nl="Al het laatste nieuws en updates van Vereniging BOCIAN.">Wszystkie najnowsze wiadomości i aktualizacje dotyczące Stowarzyszenia BOCIAN.</p>
+        <div class="news-list" id="news-list">
+          <article class="news-item">
+            <span class="badge gold" data-lang-pl="Złoty sponsor" data-lang-en="Golden sponsor" data-lang-nl="Gouden sponsor">Złoty sponsor</span>
+            <time datetime="2025-02-05" data-lang-pl="5 lutego 2025" data-lang-en="5 February 2025" data-lang-nl="5 februari 2025">5 lutego 2025</time>
+            <h3 data-lang-pl="Nowi sponsorzy" data-lang-en="New sponsors" data-lang-nl="Nieuwe sponsors">Nowi sponsorzy</h3>
+            <p data-lang-pl="Stowarzyszenie dziękuje wszystkim sponsorom i darczyńcom. Złotym sponsorem w grudniu 2024 został Pan Patrick Salub, który przyczynił się do sfinansowania Dnia Świątecznego w Szkole Polskiej." data-lang-en="The association thanks all sponsors and donors. The golden sponsor in December 2024 was Mr Patrick Salub, who helped finance the Christmas Day celebration at the Polish School." data-lang-nl="De vereniging dankt alle sponsors en donateurs. Gouden sponsor in december 2024 was de heer Patrick Salub, die bijdroeg aan de financiering van de Kerstviering op de Poolse School.">Stowarzyszenie dziękuje wszystkim sponsorom i darczyńcom. Złotym sponsorem w grudniu 2024 został Pan Patrick Salub, który przyczynił się do sfinansowania Dnia Świątecznego w Szkole Polskiej.</p>
+          </article>
+          <article class="news-item">
+            <time datetime="2025-02-05" data-lang-pl="5 lutego 2025" data-lang-en="5 February 2025" data-lang-nl="5 februari 2025">5 lutego 2025</time>
+            <h3 data-lang-pl="Pozyskanie środków na przygotowanie obsługi technicznej inauguracji konkursu BYĆ POLAKIEM" data-lang-en="Funds raised for technical support of the BYĆ POLAKIEM competition inauguration" data-lang-nl="Middelen geworven voor technische ondersteuning van de inauguratie van de wedstrijd BYĆ POLAKIEM">Pozyskanie środków na przygotowanie obsługi technicznej inauguracji konkursu BYĆ POLAKIEM</h3>
+            <p data-lang-pl="Pozyskaliśmy środki na przygotowanie obsługi technicznej inauguracji konkursu BYĆ POLAKIEM." data-lang-en="We raised funds for the technical support of the BYĆ POLAKIEM competition inauguration." data-lang-nl="Wij hebben middelen geworven voor de technische ondersteuning van de inauguratie van de wedstrijd BYĆ POLAKIEM.">Pozyskaliśmy środki na przygotowanie obsługi technicznej inauguracji konkursu BYĆ POLAKIEM.</p>
+          </article>
+          <article class="news-item">
+            <time datetime="2025-01-02" data-lang-pl="2 stycznia 2025" data-lang-en="2 January 2025" data-lang-nl="2 januari 2025">2 stycznia 2025</time>
+            <h3 data-lang-pl="Pozyskanie środków na opiekę psychologiczną" data-lang-en="Funds raised for psychological care" data-lang-nl="Middelen geworven voor psychologische zorg">Pozyskanie środków na opiekę psychologiczną</h3>
+            <p data-lang-pl="Wsparcie psychologa odbywa się zarówno poprzez pogadanki ogólne, jak również poprzez indywidualne spotkania." data-lang-en="Psychological support takes the form of group talks as well as individual meetings." data-lang-nl="Psychologische ondersteuning vindt plaats via groepsgesprekken en individuele gesprekken.">Wsparcie psychologa odbywa się zarówno poprzez pogadanki ogólne, jak również poprzez indywidualne spotkania.</p>
+          </article>
+          <article class="news-item">
+            <time datetime="2025-01-01" data-lang-pl="1 stycznia 2025" data-lang-en="1 January 2025" data-lang-nl="1 januari 2025">1 stycznia 2025</time>
+            <h3 data-lang-pl="Pozyskanie środków na zajęcia logopedyczne" data-lang-en="Funds raised for speech therapy sessions" data-lang-nl="Middelen geworven voor logopediesessies">Pozyskanie środków na zajęcia logopedyczne</h3>
+            <p data-lang-pl="Uczniowie z problemami poprawnej wymowy zostali zdiagnozowani przez wykwalifikowanych logopedów i rozpoczęli zajęcia korygujące." data-lang-en="Pupils with pronunciation difficulties were assessed by qualified speech therapists and started corrective sessions." data-lang-nl="Leerlingen met uitspraakproblemen werden onderzocht door gekwalificeerde logopedisten en zijn gestart met corrigerende sessies.">Uczniowie z problemami poprawnej wymowy zostali zdiagnozowani przez wykwalifikowanych logopedów i rozpoczęli zajęcia korygujące.</p>
+          </article>
         </div>
-    </header>
-    <main>
-        <section id="news-feed">
-            <h2 data-lang-en="News" data-lang-nl="Nieuws" data-lang-pl="Aktualności">Aktualności</h2>
-            <p data-lang-en="All the latest news and updates about the BOCIAN Association." data-lang-nl="Alle laatste nieuws en updates over de BOCIAN Vereniging." data-lang-pl="Wszystkie najnowsze wiadomości i aktualizacje dotyczące Stowarzyszenia BOCIAN.">Wszystkie najnowsze wiadomości i aktualizacje dotyczące Stowarzyszenia BOCIAN.</p>
+      </div>
+    </section>
+  </main>
 
-            <!-- Static News Articles -->
-            <div class="blog-post">
-                <h3 data-lang-en="Funding for speech therapy classes" data-lang-nl="Verkrijgen van middelen voor logopedische lessen." data-lang-pl="Pozyskanie środków na zajęcia logopedyczne">Pozyskanie środków na zajęcia logopedyczne</h3>
-                <p data-lang-en="Funding for speech therapy classes. Students with speech difficulties were diagnosed by qualified speech therapists and started corrective classes." data-lang-nl="Leerlingen met spraakproblemen zijn gediagnosticeerd door gekwalificeerde logopedisten en hebben correctielessen gestart." data-lang-pl="Pozyskanie środków na zajęcia logopedyczne. Uczniowie z problemami poprawnej wymowy zostali zdiagnozowani przez wykwalifikowanych logopedów i rozpoczęli zajęcia korygujące.">Pozyskanie środków na zajęcia logopedyczne. Uczniowie z problemami poprawnej wymowy zostali zdiagnozowani przez wykwalifikowanych logopedów i rozpoczęli zajęcia korygujące.</p>
-                <p><small data-lang-en="Published on: January 1, 2025" data-lang-nl="Gepubliceerd op: 1 januari 2025" data-lang-pl="Opublikowano: 1 stycznia 2025">Opublikowano: 1 stycznia 2025</small></p>
-            </div>
-
-            <div class="blog-post">
-                <h3 data-lang-en="Funding for psychological care" data-lang-nl="Verkrijgen van middelen voor psychologische zorg." data-lang-pl="Pozyskanie środków na opiekę psychologiczną">Pozyskanie środków na opiekę psychologiczną</h3>
-                <p data-lang-en="Funding for psychological care. Psychological support is provided through general discussions as well as individual meetings." data-lang-nl="Psychologische ondersteuning vindt plaats via zowel algemene gesprekken als individuele sessies." data-lang-pl="Pozyskanie środków na opiekę psychologiczną. Wsparcie psychologa odbywa się zarówno poprzez pogadanki ogólne, jak również poprzez indywidualne spotkania.">Pozyskanie środków na opiekę psychologiczną. Wsparcie psychologa odbywa się zarówno poprzez pogadanki ogólne, jak również poprzez indywidualne spotkania.</p>
-                <p><small data-lang-en="Published on: January 2, 2025" data-lang-nl="Gepubliceerd op: 2 januari 2025" data-lang-pl="Opublikowano: 2 stycznia 2025">Opublikowano: 2 stycznia 2025</small></p>
-            </div>
-
-            <div class="blog-post">
-                <h3 data-lang-en="Funding for technical support for the BYĆ POLAKIEM contest inauguration" data-lang-nl="Verkrijgen van middelen voor de technische ondersteuning bij de inauguratie van de concours 'BYĆ POLAKIEM'." data-lang-pl="Pozyskanie środków na przygotowanie obsługi technicznej inauguracji konkursu BYĆ POLAKIEM">Pozyskanie środków na przygotowanie obsługi technicznej inauguracji konkursu BYĆ POLAKIEM</h3>
-                <p data-lang-en="Funding for technical support for the BYĆ POLAKIEM contest inauguration." data-lang-nl="Financiering voor technische ondersteuning voor de inauguratie van de BYĆ POLAKIEM-wedstrijd." data-lang-pl="Pozyskanie środków na przygotowanie obsługi technicznej inauguracji konkursu BYĆ POLAKIEM">Pozyskanie środków na przygotowanie obsługi technicznej inauguracji konkursu BYĆ POLAKIEM</p>
-                <p><small data-lang-en="Published on: February 5, 2025" data-lang-nl="Gepubliceerd op: 5 februari 2025" data-lang-pl="Opublikowano: 5 lutego 2025">Opublikowano: 5 lutego 2025</small></p>
-            </div>
-
-            <div class="blog-post">
-                <h3 data-lang-en="New sponsors" data-lang-nl="De vereniging bedankt alle sponsors en donateurs. " data-lang-pl="Nowi sponsorzy">Nowi sponsorzy</h3>
-                <p data-lang-en="The association thanks all sponsors and donors. The gold sponsor in December 2024 was Mr. Patrick Salub, who contributed to financing the Christmas Day at the Polish School." data-lang-nl="De gouden sponsor in december 2024 was de heer Patrick Salub, die heeft bijgedragen aan de financiering van de Kerstdag op de Poolse School.
-                " data-lang-pl="Stowarzyszenie dziękuje wszystkim sponsorom i darczyńcom. Złotym sponsorem w grudniu 2024 został Pan Patrick Salub, który przyczynił się do sfinansowania Dnia Świątecznego w Szkole Polskiej.">Stowarzyszenie dziękuje wszystkim sponsorom i darczyńcom. Złotym sponsorem w grudniu 2024 został Pan Patrick Salub, który przyczynił się do sfinansowania Dnia Świątecznego w Szkole Polskiej.</p>
-                <p><small data-lang-en="Published on: February 5, 2025" data-lang-nl="Gepubliceerd op: 5 februari 2025" data-lang-pl="Opublikowano: 5 lutego 2025">Opublikowano: 5 lutego 2025</small></p>
-            </div>
-        </section>        
-    </main>
-    <footer>
-        <p>&copy; 2025 Stowarzyszenie BOCIAN. All rights reserved.</p>
-        <p data-lang-en="Follow us on" data-lang-nl="Volg ons op" data-lang-pl="Śledź nas na">Śledź nas na 
-            <a href="https://facebook.com">Facebook</a>, 
-            <a href="https://twitter.com">Twitter</a>, 
-            <a href="https://instagram.com">Instagram</a>
-        </p>
-        <button onclick="topFunction()" id="backToTopBtn">Back to Top</button>
-    </footer>
-    <script>
-        // Back to Top Button Script
-        var mybutton = document.getElementById("backToTopBtn");
-        window.onscroll = function() {scrollFunction()};
-        function scrollFunction() {
-            if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
-                mybutton.style.display = "block";
-            } else {
-                mybutton.style.display = "none";
-            }
-        }
-        function topFunction() {
-            document.body.scrollTop = 0;
-            document.documentElement.scrollTop = 0;
-        }
-
-        // Language switcher script
-        function setLanguage(language) {
-            document.querySelectorAll('[data-lang-en]').forEach(function(element) {
-                element.textContent = element.getAttribute('data-lang-' + language);
-            });
-        }
-    </script>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <p><strong>Stowarzyszenie BOCIAN</strong></p>
+        <p>Amerongenstraat 5, 2546VV 's-Gravenhage</p>
+        <p>KvK-nummer: 75783673</p>
+      </div>
+      <div>
+        <p><a href="mailto:hagabocian@gmail.com">hagabocian@gmail.com</a></p>
+        <p><a href="tel:+31685149585">+31 685 149 585</a> (PL) · <a href="tel:+31649898344">+31 649 898 344</a> (NL)</p>
+        <p><a href="https://haga.orpeg.gov.pl/" target="_blank" rel="noopener" data-lang-pl="Szkoła Polska im. Marianny Orańskiej" data-lang-en="Marianna Orańska Polish School" data-lang-nl="Poolse School Marianna Orańska">Szkoła Polska im. Marianny Orańskiej</a></p>
+      </div>
+      <div>
+        <p><a href="/privacy" data-lang-pl="Polityka prywatności" data-lang-en="Privacy policy" data-lang-nl="Privacybeleid">Polityka prywatności</a></p>
+        <p>© 2019–2026 Stowarzyszenie BOCIAN</p>
+      </div>
+    </div>
+  </footer>
+  <button class="to-top" type="button" data-lang-pl="Do góry" data-lang-en="Back to top" data-lang-nl="Naar boven">Do góry</button>
 </body>
 </html>

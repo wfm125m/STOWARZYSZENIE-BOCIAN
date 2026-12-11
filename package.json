@@ -2,10 +2,11 @@
   "name": "stowarzyszenie-bocian",
   "version": "1.0.0",
   "description": "",
-  "main": "server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "node server.js"
+    "test": "node scripts/check-site.js",
+    "check": "node scripts/check-site.js",
+    "build": "node scripts/check-site.js",
+    "start": "netlify dev --dir public"
   },
   "repository": {
     "type": "git",
@@ -18,13 +19,7 @@
     "url": "https://github.com/wfm125m/STOWARZYSZENIE-BOCIAN/issues"
   },
   "homepage": "https://github.com/wfm125m/STOWARZYSZENIE-BOCIAN#readme",
-  "dependencies": {
-    "body-parser": "^1.20.3",
-    "connect": "^3.7.0",
-    "express": "^4.21.2",
-    "fs": "^0.0.1-security",
-    "netlify-cli": "^18.1.0",
-    "netlify-lambda": "^2.0.16",
-    "serve-static": "^1.16.2"
+  "devDependencies": {
+    "netlify-cli": "^18.1.0"
   }
 }

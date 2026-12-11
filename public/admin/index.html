@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="bocian-news-branch" content="nowa-strona">
+  <title>Panel aktualności — Stowarzyszenie BOCIAN</title>
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    .admin-grid{display:grid;gap:1.25rem}
+    .entry{border:2px solid #dfe8dc;border-radius:12px;padding:1rem;background:#fff}
+    .entry h4{margin:.2rem 0 .4rem}
+    .row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+    .status{padding:.8rem 1rem;border-radius:10px;background:#e8f3e8;display:none}
+    .status.error{background:#fdecea}
+    code{background:#eef3ec;padding:.1rem .35rem;border-radius:6px}
+    textarea,input,select{font:inherit;padding:.65rem .8rem;border:2px solid #c9d6c6;border-radius:10px;width:100%}
+    label{font-weight:600;display:grid;gap:.3rem}
+    fieldset{border:2px solid #dfe8dc;border-radius:12px;display:grid;gap:.8rem}
+    legend{font-weight:700;padding:0 .4rem}
+  </style>
+</head>
+<body>
+  <main>
+    <section class="block">
+      <div class="wrap" style="max-width:860px">
+        <h2 class="section-title">Panel aktualności BOCIANA</h2>
+        <p class="lead"><strong>Tryb testowy:</strong> zmiany zapisują się na gałęzi <code>nowa-strona</code> (plik <code>public/news.json</code>) i pojawiają się tylko w podglądzie Deploy Preview — <strong>nie</strong> na bocianhaga.nl. Po merge'u panel zostanie przełączony na gałąź <code>main</code>.</p>
+
+        <div class="panel" style="margin-bottom:1.25rem">
+          <h3>1. Połącz z GitHubem</h3>
+          <p>Panel potrzebuje Twojego tokenu GitHub z uprawnieniem zapisu do tego repozytorium. Token zostaje wyłącznie w pamięci tej karty przeglądarki (sessionStorage) i nie jest nigdzie wysyłany poza GitHubem.</p>
+          <ol>
+            <li>Utwórz token: <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → Fine-grained tokens</a> — dostęp tylko do repozytorium <code>wfm125m/STOWARZYSZENIE-BOCIAN</code>, uprawnienie <strong>Contents: Read and write</strong>.</li>
+            <li>Wklej token poniżej i kliknij „Wczytaj aktualności”.</li>
+          </ol>
+          <div class="row">
+            <input type="password" id="token" placeholder="github_pat_…" autocomplete="off" style="flex:1;min-width:240px">
+            <button class="btn btn-green" id="loadBtn" type="button">Wczytaj aktualności</button>
+            <button class="btn" id="forgetBtn" type="button" style="border:2px solid var(--green);color:var(--green-dark);background:#fff">Zapomnij token</button>
+          </div>
+          <p class="status" id="status" role="status"></p>
+        </div>
+
+        <div class="panel" style="margin-bottom:1.25rem">
+          <h3>2. Nowy wpis</h3>
+          <form id="entryForm" class="admin-grid">
+            <div class="row">
+              <label style="flex:1;min-width:180px">Data <input type="date" id="f-date" required></label>
+              <label style="flex:1;min-width:180px">Wyróżnienie
+                <select id="f-badge"><option value="">brak</option><option value="gold">Złoty sponsor</option></select>
+              </label>
+            </div>
+            <fieldset><legend>Polski</legend>
+              <label>Tytuł <input id="f-title-pl" required></label>
+              <label>Treść <textarea id="f-summary-pl" rows="3" required></textarea></label>
+            </fieldset>
+            <fieldset><legend>English</legend>
+              <label>Title <input id="f-title-en"></label>
+              <label>Text <textarea id="f-summary-en" rows="3"></textarea></label>
+            </fieldset>
+            <fieldset><legend>Nederlands</legend>
+              <label>Titel <input id="f-title-nl"></label>
+              <label>Tekst <textarea id="f-summary-nl" rows="3"></textarea></label>
+            </fieldset>
+            <label>Link (opcjonalnie) <input id="f-url" type="url" placeholder="https://…"></label>
+            <p class="note">Pola EN/NL możesz zostawić puste — strona pokaże wtedy wersję polską. Poproś Muse o tłumaczenie, jeśli chcesz komplet.</p>
+            <div class="row">
+              <button class="btn btn-primary" type="submit" id="saveBtn">Opublikuj wpis</button>
+              <button class="btn" type="button" id="cancelEditBtn" style="display:none;border:2px solid var(--green);color:var(--green-dark);background:#fff">Anuluj edycję</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="panel">
+          <h3>3. Obecne wpisy</h3>
+          <div id="entries" class="admin-grid"><p class="note">Wczytaj aktualności, aby zobaczyć listę.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script>
+    var REPO = "wfm125m/STOWARZYSZENIE-BOCIAN";
+    var BRANCH = (document.querySelector('meta[name="bocian-news-branch"]') || {}).content || "nowa-strona";
+    var PATH = "public/news.json";
+    var state = { items: [], sha: null, editIndex: -1 };
+    var $ = function (id) { return document.getElementById(id); };
+    function status(msg, isError) {
+      var s = $("status"); s.textContent = msg; s.className = "status" + (isError ? " error" : ""); s.style.display = "block";
+    }
+    function token() { return sessionStorage.getItem("bocian-gh-token") || ""; }
+    function api(method, body) {
+      return fetch("https://api.github.com/repos/" + REPO + "/contents/" + PATH + (method === "GET" ? "?ref=" + BRANCH : ""), {
+        method: method,
+        headers: { "Authorization": "Bearer " + token(), "Accept": "application/vnd.github+json", "Content-Type": "application/json" },
+        body: body ? JSON.stringify(body) : undefined
+      }).then(function (r) {
+        return r.json().then(function (j) { if (!r.ok) throw new Error(j.message || ("HTTP " + r.status)); return j; });
+      });
+    }
+    function b64decode(s) { return decodeURIComponent(escape(atob(s.replace(/\n/g, "")))); }
+    function b64encode(s) { return btoa(unescape(encodeURIComponent(s))); }
+    function load() {
+      var t = $("token").value.trim();
+      if (t) sessionStorage.setItem("bocian-gh-token", t);
+      if (!token()) { status("Wklej najpierw token GitHub.", true); return; }
+      status("Wczytuję…");
+      api("GET").then(function (j) {
+        state.sha = j.sha;
+        state.items = (JSON.parse(b64decode(j.content)).items || []);
+        render(); status("Wczytano " + state.items.length + " wpisów.");
+      }).catch(function (e) { status("Błąd wczytywania: " + e.message, true); });
+    }
+    function save(message) {
+      var payload = { message: message, branch: BRANCH, sha: state.sha, content: b64encode(JSON.stringify({ items: state.items }, null, 2)) };
+      return api("PUT", payload).then(function (j) { state.sha = j.content.sha; });
+    }
+    function render() {
+      var box = $("entries");
+      if (!state.items.length) { box.innerHTML = '<p class="note">Brak wpisów.</p>'; return; }
+      box.innerHTML = "";
+      state.items.slice().sort(function (a, b) { return (b.date || "").localeCompare(a.date || ""); }).forEach(function (it) {
+        var idx = state.items.indexOf(it);
+        var div = document.createElement("div"); div.className = "entry";
+        var h = document.createElement("h4"); h.textContent = (it.title && it.title.pl) || "(bez tytułu)";
+        var p = document.createElement("p"); p.textContent = (it.date || "") + " — " + ((it.summary && it.summary.pl) || "");
+        var row = document.createElement("div"); row.className = "row";
+        var edit = document.createElement("button"); edit.className = "btn btn-green"; edit.textContent = "Edytuj";
+        edit.onclick = function () { startEdit(idx); };
+        var del = document.createElement("button"); del.className = "btn"; del.textContent = "Usuń";
+        del.style.cssText = "border:2px solid var(--red);color:var(--red);background:#fff";
+        del.onclick = function () {
+          if (!confirm("Usunąć wpis „" + ((it.title && it.title.pl) || "") + "”?")) return;
+          state.items.splice(idx, 1);
+          save("Aktualności: usunięto wpis").then(function () { render(); status("Usunięto. Netlify opublikuje zmianę za ok. minutę."); })
+            .catch(function (e) { status("Błąd zapisu: " + e.message, true); load(); });
+        };
+        row.appendChild(edit); row.appendChild(del);
+        div.appendChild(h); div.appendChild(p); div.appendChild(row);
+        box.appendChild(div);
+      });
+    }
+    function startEdit(idx) {
+      var it = state.items[idx]; state.editIndex = idx;
+      $("f-date").value = it.date || ""; $("f-badge").value = it.badge || "";
+      $("f-title-pl").value = (it.title && it.title.pl) || ""; $("f-summary-pl").value = (it.summary && it.summary.pl) || "";
+      $("f-title-en").value = (it.title && it.title.en) || ""; $("f-summary-en").value = (it.summary && it.summary.en) || "";
+      $("f-title-nl").value = (it.title && it.title.nl) || ""; $("f-summary-nl").value = (it.summary && it.summary.nl) || "";
+      $("f-url").value = it.url || "";
+      $("saveBtn").textContent = "Zapisz zmiany"; $("cancelEditBtn").style.display = "";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    $("entryForm").addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      if (!token() || !state.sha) { status("Najpierw wczytaj aktualności tokenem GitHub.", true); return; }
+      var url = $("f-url").value.trim();
+      if (url) {
+        try {
+          var parsedUrl = new URL(url);
+          if (parsedUrl.protocol !== "http:" && parsedUrl.protocol !== "https:") throw new Error("Niebezpieczny protokół");
+        } catch (e) {
+          status("Podaj prawidłowy adres zaczynający się od http:// lub https://.", true);
+          return;
+        }
+      }
+      var entry = {
+        date: $("f-date").value, badge: $("f-badge").value,
+        title: { pl: $("f-title-pl").value.trim(), en: $("f-title-en").value.trim(), nl: $("f-title-nl").value.trim() },
+        summary: { pl: $("f-summary-pl").value.trim(), en: $("f-summary-en").value.trim(), nl: $("f-summary-nl").value.trim() },
+        url: $("f-url").value.trim()
+      };
+      if (state.editIndex >= 0) state.items[state.editIndex] = entry; else state.items.push(entry);
+      save("Aktualności: " + entry.title.pl).then(function () {
+        state.editIndex = -1; $("entryForm").reset(); $("saveBtn").textContent = "Opublikuj wpis"; $("cancelEditBtn").style.display = "none";
+        render(); status("Opublikowano. Netlify opublikuje zmianę na stronie za ok. minutę.");
+      }).catch(function (e) { status("Błąd zapisu: " + e.message, true); load(); });
+    });
+    $("cancelEditBtn").addEventListener("click", function () {
+      state.editIndex = -1; $("entryForm").reset(); $("saveBtn").textContent = "Opublikuj wpis"; this.style.display = "none";
+    });
+    $("loadBtn").addEventListener("click", load);
+    $("forgetBtn").addEventListener("click", function () { sessionStorage.removeItem("bocian-gh-token"); $("token").value = ""; status("Token usunięty z pamięci karty."); });
+    if (token()) load();
+  </script>
+</body>
+</html>
