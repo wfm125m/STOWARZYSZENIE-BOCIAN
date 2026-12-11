@@ -18,7 +18,7 @@
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="/">
-        <img src="images/logo-emblem.png" alt="Stowarzyszenie BOCIAN">
+        <img src="images/logo-emblem.png" width="512" height="512" alt="Stowarzyszenie BOCIAN">
         <span>Stowarzyszenie BOCIAN<small data-lang-pl="Haga · od 2019" data-lang-en="The Hague · since 2019" data-lang-nl="Den Haag · sinds 2019">Haga · od 2019</small></span>
       </a>
       <nav class="main-nav" aria-label="Nawigacja">
@@ -48,7 +48,10 @@
       </div>
     </div>
     <figure class="hero-media">
-      <img src="images/bocian_długi.png" alt="Bocian biały stojący na łące wśród białych kwiatów">
+      <picture>
+        <source type="image/webp" srcset="images/bocian-hero-1600.webp 1600w, images/bocian-hero.webp 2835w" sizes="(max-width: 760px) 100vw, 150vw">
+        <img src="images/bocian_długi.png" width="2835" height="472" fetchpriority="high" alt="Bocian biały stojący na łące wśród białych kwiatów">
+      </picture>
       <figcaption data-lang-pl="Bocian biały — symbol naszego stowarzyszenia" data-lang-en="The white stork — the symbol of our association" data-lang-nl="De ooievaar — het symbool van onze vereniging">Bocian biały — symbol naszego stowarzyszenia</figcaption>
     </figure>
   </div>
@@ -83,7 +86,7 @@
         <h2 class="section-title" data-lang-pl="O stowarzyszeniu" data-lang-en="About the association" data-lang-nl="Over de vereniging">O stowarzyszeniu</h2>
         <div class="about-grid">
           <div class="about-media">
-            <img class="about-logo js-logo" src="images/logo-full.png" alt="Logo Stowarzyszenia BOCIAN">
+            <img class="about-logo js-logo" src="images/logo-full.png" loading="lazy" decoding="async" alt="Logo Stowarzyszenia BOCIAN">
           </div>
           <div>
         <p class="lead" data-lang-pl="Stowarzyszenie BOCIAN zostało założone w 2019 roku w Hadze. Jego celem jest wspieranie Szkoły Polskiej im. Marianny Orańskiej przy Ambasadzie RP w Hadze. Dzięki stowarzyszeniu szkoła może działać jako pełnoprawny podmiot finansowy na rynku holenderskim, poszerzać swoją działalność i czynić ją bardziej profesjonalną." data-lang-en="The BOCIAN Association was founded in 2019 in The Hague. Its goal is to support the Marianna Orańska Polish School at the Embassy of the Republic of Poland in The Hague. Thanks to the association, the school can operate as a fully-fledged financial entity on the Dutch market, broaden its activities and make them more professional." data-lang-nl="Vereniging BOCIAN is in 2019 opgericht in Den Haag. Haar doel is het ondersteunen van de Poolse School Marianna Orańska bij de Ambassade van Polen in Den Haag. Dankzij de vereniging kan de school als volwaardige financiële entiteit op de Nederlandse markt opereren, haar activiteiten uitbreiden en professioneler maken.">Stowarzyszenie BOCIAN zostało założone w 2019 roku w Hadze. Jego celem jest wspieranie Szkoły Polskiej im. Marianny Orańskiej przy Ambasadzie RP w Hadze. Dzięki stowarzyszeniu szkoła może działać jako pełnoprawny podmiot finansowy na rynku holenderskim, poszerzać swoją działalność i czynić ją bardziej profesjonalną.</p>
@@ -146,6 +149,7 @@
         <p><a href="https://haga.orpeg.gov.pl/" target="_blank" rel="noopener" data-lang-pl="Szkoła Polska im. Marianny Orańskiej" data-lang-en="Marianna Orańska Polish School" data-lang-nl="Poolse School Marianna Orańska">Szkoła Polska im. Marianny Orańskiej</a></p>
       </div>
       <div>
+        <p><a href="/privacy" data-lang-pl="Polityka prywatności" data-lang-en="Privacy policy" data-lang-nl="Privacybeleid">Polityka prywatności</a></p>
         <p>© 2019–2026 Stowarzyszenie BOCIAN</p>
       </div>
     </div>
