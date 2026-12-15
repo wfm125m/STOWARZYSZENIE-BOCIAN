@@ -22,6 +22,10 @@
       var val = el.getAttribute("data-lang-" + lang + "-html");
       if (val !== null) el.innerHTML = val;
     });
+    document.querySelectorAll("[data-aria-label-pl]").forEach(function (el) {
+      var val = el.getAttribute("data-aria-label-" + lang);
+      if (val !== null) el.setAttribute("aria-label", val);
+    });
     document.querySelectorAll("img.js-logo").forEach(function (img) {
       img.src = lang === "nl" ? "images/bocian_logo_nl.png" : "images/logo-full.png";
     });
@@ -46,7 +50,10 @@
       window.addEventListener("scroll", function () {
         toTop.classList.toggle("visible", window.scrollY > 400);
       }, { passive: true });
-      toTop.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
+      toTop.addEventListener("click", function () {
+        var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
+      });
     }
   });
 })();

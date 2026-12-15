@@ -4,6 +4,7 @@
     gold: { pl: "Złoty sponsor", en: "Golden sponsor", nl: "Gouden sponsor" }
   };
   var LOCALES = { pl: "pl-PL", en: "en-GB", nl: "nl-NL" };
+  var READ_MORE = { pl: "Czytaj więcej (otwiera się w nowej karcie)", en: "Read more (opens in a new tab)", nl: "Lees meer (opent in een nieuw tabblad)" };
   var items = null;
 
   function esc(s) {
@@ -39,7 +40,7 @@
       var summary = (it.summary && (it.summary[l] || it.summary.pl)) || "";
       var badge = it.badge && BADGES[it.badge] ? '<span class="badge gold">' + esc(BADGES[it.badge][l]) + "</span>" : "";
       var url = safeUrl(it.url);
-      var link = url ? ' <a href="' + url + '" target="_blank" rel="noopener">→</a>' : "";
+      var link = url ? ' <a href="' + url + '" target="_blank" rel="noopener" aria-label="' + esc(READ_MORE[l]) + '">→</a>' : "";
       return '<article class="news-item">' + badge +
         '<time datetime="' + esc(it.date) + '">' + esc(fmtDate(it.date, l)) + "</time>" +
         "<h3>" + esc(title) + "</h3><p>" + esc(summary) + link + "</p></article>";
