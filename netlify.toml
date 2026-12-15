@@ -1,3 +1,8 @@
+# Stowarzyszenie BOCIAN — bocianhaga.nl
+# Strona statyczna publikowana z katalogu public/. Bez funkcji serverless:
+# formularz kontaktowy obsługują Netlify Forms, a aktualności panel /admin/
+# zapisujący public/news.json przez GitHub API.
+# Przekierowania i nagłówki: public/_redirects i public/_headers.
+
 [build]
-  functions = "functions"
   publish = "public"

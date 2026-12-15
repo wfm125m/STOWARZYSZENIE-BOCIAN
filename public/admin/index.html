@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="bocian-news-branch" content="nowa-strona">
+  <title>Panel aktualności — Stowarzyszenie BOCIAN</title>
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    .admin-grid{display:grid;gap:1.25rem}
+    .entry{border:2px solid #dfe8dc;border-radius:12px;padding:1rem;background:#fff}
+    .entry h3{margin:.2rem 0 .4rem}
+    .row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+    .status{padding:.8rem 1rem;border-radius:10px;background:#e8f3e8;display:none}
+    .status.error{background:#fdecea}
+    code{background:#eef3ec;padding:.1rem .35rem;border-radius:6px}
+    textarea,input,select{font:inherit;padding:.65rem .8rem;border:2px solid #c9d6c6;border-radius:10px;width:100%}
+    label{font-weight:600;display:grid;gap:.3rem}
+    fieldset{border:2px solid #dfe8dc;border-radius:12px;display:grid;gap:.8rem}
+    legend{font-weight:700;padding:0 .4rem}
+    .admin-language{justify-content:flex-end;margin-bottom:1rem}
+    .btn[hidden]{display:none}
+    .panel h2{margin-top:0}
+  </style>
+  <script src="/admin/admin.js" defer></script>
+</head>
+<body data-title-pl="Panel aktualności — Stowarzyszenie BOCIAN" data-title-en="News editor — BOCIAN Association" data-title-nl="Nieuwsbeheer — Vereniging BOCIAN">
+  <main>
+    <section class="block">
+      <div class="wrap" style="max-width:860px">
+        <div class="lang-switch admin-language" role="group" data-i18n-aria-label="languageGroup">
+          <button type="button" data-set-lang="pl" aria-pressed="true">PL</button>
+          <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+          <button type="button" data-set-lang="nl" aria-pressed="false">NL</button>
+        </div>
+        <h1 class="section-title" data-i18n="heading">Panel aktualności BOCIANA</h1>
+        <p class="lead"><strong data-i18n="branchLabel">Gałąź edycji:</strong> <code id="branchName">nowa-strona</code>. <span data-i18n="branchInfo">Zmiany zapisują się w pliku public/news.json na tej gałęzi. Zostaną opublikowane na stronie produkcyjnej tylko wtedy, gdy jest to gałąź publikowana przez Netlify.</span></p>
+
+        <div class="panel" style="margin-bottom:1.25rem">
+          <h2 data-i18n="connectHeading">1. Połącz z GitHubem</h2>
+          <p data-i18n="tokenInfo">Panel potrzebuje tokenu GitHub z uprawnieniem zapisu do tego repozytorium. Token zostaje w pamięci tej karty przeglądarki (sessionStorage) i jest wysyłany wyłącznie do API GitHub.</p>
+          <ol>
+            <li><span data-i18n="tokenCreate">Utwórz token:</span> <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener" data-i18n="githubTokens">GitHub → Fine-grained tokens</a> <span data-i18n="tokenScope">— dostęp tylko do repozytorium</span> <code>wfm125m/STOWARZYSZENIE-BOCIAN</code><span data-i18n="tokenPermission">, uprawnienie Contents: Read and write.</span></li>
+            <li data-i18n="tokenPaste">Wklej token poniżej i kliknij „Wczytaj aktualności”.</li>
+          </ol>
+          <div class="row">
+            <input type="password" id="token" data-i18n-placeholder="tokenPlaceholder" placeholder="github_pat_…" autocomplete="off" style="flex:1;min-width:240px">
+            <button class="btn btn-green" id="loadBtn" type="button" data-i18n="loadButton">Wczytaj aktualności</button>
+            <button class="btn" id="forgetBtn" type="button" data-i18n="forgetButton" style="border:2px solid var(--green);color:var(--green-dark);background:#fff">Zapomnij token</button>
+          </div>
+          <p class="status" id="status" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="panel" style="margin-bottom:1.25rem">
+          <h2 data-i18n="newEntryHeading">2. Nowy wpis</h2>
+          <form id="entryForm" class="admin-grid">
+            <div class="row">
+              <label style="flex:1;min-width:180px"><span data-i18n="dateLabel">Data</span><input type="date" id="f-date" required></label>
+              <label style="flex:1;min-width:180px"><span data-i18n="badgeLabel">Wyróżnienie</span>
+                <select id="f-badge"><option value="" data-i18n="noBadge">brak</option><option value="gold" data-i18n="goldBadge">Złoty sponsor</option></select>
+              </label>
+            </div>
+            <fieldset><legend data-i18n="polish">Polski</legend>
+              <label><span data-i18n="titleLabel">Tytuł</span><input id="f-title-pl" required></label>
+              <label><span data-i18n="textLabel">Treść</span><textarea id="f-summary-pl" rows="3" required></textarea></label>
+            </fieldset>
+            <fieldset><legend>English</legend>
+              <label>Title <input id="f-title-en"></label>
+              <label>Text <textarea id="f-summary-en" rows="3"></textarea></label>
+            </fieldset>
+            <fieldset><legend>Nederlands</legend>
+              <label>Titel <input id="f-title-nl"></label>
+              <label>Tekst <textarea id="f-summary-nl" rows="3"></textarea></label>
+            </fieldset>
+            <label><span data-i18n="urlLabel">Link (opcjonalnie)</span><input id="f-url" type="url" data-i18n-placeholder="urlPlaceholder" placeholder="https://…"></label>
+            <p class="note" data-i18n="translationNote">Pola EN/NL możesz zostawić puste — strona pokaże wtedy wersję polską.</p>
+            <div class="row">
+              <button class="btn btn-primary" type="submit" id="saveBtn" data-i18n="publishButton">Opublikuj wpis</button>
+              <button class="btn" type="button" id="cancelEditBtn" data-i18n="cancelButton" hidden style="border:2px solid var(--green);color:var(--green-dark);background:#fff">Anuluj edycję</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="panel">
+          <h2 data-i18n="currentEntriesHeading">3. Obecne wpisy</h2>
+          <div id="entries" class="admin-grid"><p class="note" data-i18n="loadPrompt">Wczytaj aktualności, aby zobaczyć listę.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

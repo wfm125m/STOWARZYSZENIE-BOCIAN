@@ -1,0 +1,9 @@
+# Stowarzyszenie BOCIAN — przekierowania (Netlify, katalog public/)
+# Stare adresy z .html na ładne adresy:
+/index.html   /         301
+/news.html    /news     301
+/contact.html /contact  301
+/privacy.html /privacy  301
+
+# Stara strona dodawania aktualności zastąpiona panelem /admin/:
+/addnews  /admin/  302
